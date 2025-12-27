@@ -1,0 +1,61 @@
+# Build directories
+build/
+bin/
+obj/
+out/
+
+# Compiled binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Configuration files (keep examples)
+config.env
+.env
+
+# IDE files
+.vs/
+.vscode/
+*.vcxproj*
+*.sln
+*.suo
+*.user
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Third party libraries (if included)
+third_party/crow/
+third_party/json/
+third_party/jwt-cpp/
+
+# Package manager / local tools
+vcpkg/
+vcpkg_installed/
+packages/
+
+# JetBrains IDE
+.idea/

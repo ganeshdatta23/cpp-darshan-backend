@@ -1,0 +1,107 @@
+{
+  "task": "Create a complete C++ implementation of Darshan Backend API",
+  "description": "Implement a C++ REST API server that replicates the exact functionality of the Python FastAPI Darshan backend with identical endpoints and business logic",
+  "requirements": {
+    "database": {
+      "type": "PostgreSQL",
+      "connection": "Use Supabase PostgreSQL from .env file",
+      "schema": "Identical to Python version with UUID primary keys, proper constraints, and foreign key relationships",
+      "tables": ["users", "spiritual_activity", "spiritual_activity_history", "saved_locations", "events"]
+    },
+    "api_endpoints": {
+      "authentication": [
+        "POST /sgvd/auth/register - User registration with email, username, password, full_name",
+        "POST /sgvd/auth/login - User login returning JWT token",
+        "POST /sgvd/auth/token - OAuth2 compatible token endpoint for Swagger UI"
+      ],
+      "spiritual_activities": [
+        "POST /sgvd/spiritual/japa - Log japa chanting activity with count aggregation",
+        "POST /sgvd/spiritual/pranayama - Log pranayama breathing activity with count aggregation", 
+        "POST /sgvd/spiritual/darshan - Log darshan activity (LIMITED to 1 per day only)",
+        "GET /sgvd/spiritual/stats - Get user's total spiritual statistics",
+        "GET /sgvd/spiritual/stats/today - Get today's spiritual statistics"
+      ],
+      "locations": [
+        "GET /sgvd/locations - Get all available locations",
+        "POST /sgvd/locations/update - Create/update location from Google Maps URL (admin only)"
+      ],
+      "events": [
+        "GET /sgvd/events/ - List all published events",
+        "POST /sgvd/events/bulk - Create multiple events (admin only)"
+      ],
+      "compass": [
+        "POST /sgvd/compass/bearing - Calculate bearing and distance to target location"
+      ],
+      "health": [
+        "GET /health - Health check endpoint"
+      ]
+    },
+    "business_logic": {
+      "darshan_rule": "Darshan activity is LIMITED to exactly 1 per day. Multiple logs on same day only update timestamp, count stays 1. Total darshan_count increments across different days only.",
+      "activity_aggregation": "Daily activities are aggregated in spiritual_activity table. Multiple logs same day update existing record, don't create duplicates.",
+      "activity_history": "Every activity log creates entry in spiritual_activity_history for complete audit trail.",
+      "authentication": "JWT token-based authentication with Bearer token in Authorization header",
+      "admin_functions": "Location updates and bulk event creation require admin privileges"
+    },
+    "technology_stack": {
+      "http_server": "Use lightweight HTTP server library (httplib.h or similar single-header library)",
+      "database": "PostgreSQL with libpq C library",
+      "json": "nlohmann/json for JSON parsing and serialization",
+      "authentication": "Simple JWT implementation or jwt-cpp library",
+      "password_hashing": "bcrypt or simple secure hashing",
+      "build_system": "CMake with vcpkg for dependency management"
+    },
+    "configuration": {
+      "environment_variables": "Load from .env file with same variables as Python version",
+      "database_connection": "Use POSTGRES_URL_NON_POOLING from .env",
+      "jwt_secret": "Use SECRET_KEY from .env",
+      "admin_credentials": "Use ADMIN_EMAIL and ADMIN_PASSWORD from .env"
+    },
+    "error_handling": {
+      "http_errors": "Return proper HTTP status codes (400, 401, 404, 500)",
+      "json_responses": "All responses in JSON format with consistent error structure",
+      "database_errors": "Handle connection failures and SQL errors gracefully",
+      "validation": "Validate input data and return meaningful error messages"
+    },
+    "cors": {
+      "enabled": true,
+      "allow_origins": "*",
+      "allow_methods": ["GET", "POST", "PUT", "DELETE"],
+      "allow_headers": "*"
+    }
+  },
+  "implementation_approach": {
+    "step1": "Create minimal HTTP server using single-header library (httplib.h)",
+    "step2": "Implement PostgreSQL database layer with connection pooling",
+    "step3": "Create data models matching Python SQLAlchemy models exactly",
+    "step4": "Implement authentication service with JWT token generation/validation",
+    "step5": "Implement spiritual activity service with proper aggregation logic",
+    "step6": "Implement location service with Google Maps URL coordinate extraction",
+    "step7": "Implement event service for bulk event creation",
+    "step8": "Add compass service for bearing calculations using haversine formula",
+    "step9": "Add comprehensive error handling and logging",
+    "step10": "Create build scripts and documentation"
+  },
+  "critical_requirements": {
+    "api_compatibility": "100% API compatibility with Python version - same endpoints, same request/response formats",
+    "database_schema": "Identical database schema - must work with existing Python data",
+    "business_rules": "Exact same business logic especially darshan 1-per-day rule",
+    "authentication": "Compatible JWT tokens that work with existing frontend",
+    "performance": "Handle concurrent requests efficiently",
+    "deployment": "Easy to build and deploy on Windows/Linux"
+  },
+  "deliverables": [
+    "Complete C++ source code with proper project structure",
+    "CMakeLists.txt for building with vcpkg dependencies", 
+    "Build scripts for Windows (build.bat) and Linux",
+    "README.md with setup and usage instructions",
+    "Configuration files (.env, config examples)",
+    "API documentation matching Python version"
+  ],
+  "testing_requirements": {
+    "endpoints": "All API endpoints must return correct responses",
+    "authentication": "JWT authentication must work properly",
+    "database": "Database operations must be transactional and consistent",
+    "business_logic": "Spiritual activity aggregation must work exactly like Python version"
+  }
+}
